@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#021b12">
+<title>Шинэ жилийн баярын урилга • ХААИС Дархан</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="song" autoplay loop preload="auto">
+  <source src="assets/christmas.mp3" type="audio/mpeg">
+</audio>
+<button id="music" aria-label="Ая тоглуулах" aria-pressed="false">♫</button>
+<main>
+<header>
+<div id="snow" aria-hidden="true"></div>
+<img class="logo" src="assets/haais.webp" alt="ХААИС">
+<div class="school">ХААИС-ийн Дархан-Уул аймаг дахь<br> салбар сургууль</div>
+<div class="ornament">✦</div>
+<h1>Шинэ жилийн<br><em>баярын урилга</em></h1>
+<div class="date">2026.12.26 <span>✦</span> 17:00</div>
+<div class="venue">Mr. Punti Hotel &amp; Lounge</div>
+<button class="gold" id="open"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Урилга нээх</button>
+<div class="flight" aria-hidden="true">
+<svg viewBox="0 0 440 136" class="sleigh" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="ruby" x2="0" y2="1"><stop stop-color="#fa4935"/><stop offset="1" stop-color="#930525"/></linearGradient>
+ <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#fff3b7"/><stop offset=".52" stop-color="#f9bd51"/><stop offset="1" stop-color="#b06116"/></linearGradient>
+ <g id="deer">
+ <g stroke="#ffd689" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M70 31Q51 14 58 3M56 14L46 8M64 23L47 21M72 30Q64 14 74 4M69 15L80 10"/></g>
+ <path d="M15 51Q0 37 2 48Q6 58 21 59" fill="#fff4cd"/>
+ <g class="legs" fill="none" stroke="#be6938" stroke-width="6" stroke-linecap="round"><path d="M28 61L18 78L1 81M57 59L73 69L89 58"/><path stroke="#79422e" d="M27 60L29 78L17 91M52 61L58 77L73 81"/></g>
+ <path fill="#d68847" d="M12 54Q14 42 40 48Q57 53 61 34L50 26Q56 22 66 29Q78 22 83 34L97 35Q100 47 81 46L70 61Q61 76 31 69Q10 69 12 54"/>
+ <path fill="#ffebbf" d="M77 45Q64 68 41 69Q71 76 81 46"/>
+ <circle cx="76" cy="34" r="2.4" fill="#22120e"/><circle cx="96" cy="35" r="4.5" fill="#ff4136"/>
+ <path d="M59 41L75 51" stroke="#bd1831" stroke-width="5"/><circle cx="69" cy="52" r="4" fill="#ffdb65"/>
+ </g>
+</defs>
+<g fill="url(#brass)" class="spark"><path d="M20 70l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM42 106l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM12 109l1 3 4 1-4 1-1 4-1-4-4-1 4-1z"/></g>
+<path d="M172 83Q213 107 276 68Q334 86 390 55" fill="none" stroke="#fdd274" stroke-width="2"/>
+<g class="run"><use href="#deer" x="208" y="19"/></g>
+<g class="run ahead"><use href="#deer" x="322" y="3"/></g>
+<g class="bob">
+<path d="M55 122H172Q198 122 196 111Q195 103 187 109M86 102L77 121M151 103L161 121" fill="none" stroke="url(#brass)" stroke-width="5" stroke-linecap="round"/>
+<path fill="#a02335" d="M64 91Q44 60 79 47L68 30L87 37L99 30L91 49Q118 54 118 90Z"/>
+<path d="M77 48L94 48" stroke="#ffd480" stroke-width="5"/>
+<path fill="url(#ruby)" d="M99 86Q99 49 130 48Q151 50 157 87"/>
+<g class="wave"><path d="M141 64Q162 66 167 43" stroke="#ce1831" stroke-width="14" fill="none"/><path d="M158 45L174 49" stroke="white" stroke-width="7"/><path fill="#135f4c" d="M161 42Q153 29 163 35Q167 19 174 29Q179 36 172 45Z"/></g>
+<path fill="#fff6e5" d="M109 32Q105 60 135 73Q155 63 149 35Z"/>
+<ellipse cx="132" cy="37" rx="17" ry="14" fill="#ffca91"/>
+<circle cx="137" cy="35" r="2.2" fill="#492113"/><circle cx="148" cy="40" r="4.5" fill="#fe7b5a"/>
+<path fill="#fff" d="M115 37Q123 53 141 43Q146 46 153 44Q152 57 139 51Q118 67 115 37"/>
+<path fill="url(#ruby)" d="M108 29Q113 11 98 19Q127 -9 148 25Z"/>
+<circle cx="97" cy="20" r="7.5" fill="white"/>
+<path d="M108 31Q126 22 148 26" fill="none" stroke="white" stroke-width="9" stroke-linecap="round"/>
+<path fill="url(#ruby)" stroke="url(#brass)" stroke-width="4" d="M44 67Q59 58 91 78Q141 96 168 74Q186 56 191 69Q195 80 184 78Q182 108 154 109H92Q62 108 58 77Z"/>
+<path fill="#ffe2a0" d="M120 85l3 7 8 2-8 2-3 8-3-8-8-2 8-2Z"/>
+</g></svg></div>
+</header>
+<section id="letter">
+<div class="school">ШИНЭ ЖИЛИЙН БАЯРЫН УРИЛГА</div>
+<div class="ornament">✦</div>
+<div class="poem">
+<p>Мөнгөн цасны будрах чимээнээр<br>
+Мөрөөдөл дүүрэн шинэ он айсуй.<br>
+Эрдмийн гэрэл түгээсэн эрхэм багш нарын<br>
+Эгэлгүй үйлсээр нэгэн он түүх болон үлдлээ.</p>
+<p>Амжилт бүтээлээр жигүүрлэсэн хуучин оноо үдэж,<br>
+Аз жаргал, хүсэл тэмүүллээр шинэ оноо угтан,<br>
+Инээд хөөр, дурсамж бүхнээ хамтдаа хөглөж,<br>
+Ирэх жилийн ерөөлийг сэтгэл дүүрэн өргөе.</p>
+</div>
+<div class="ornament">✦</div>
+<h2>Эрхэм хүндэт багш,<br>ажилтан Та бүхнийг</h2>
+<p>Улиран одож буй 2026 оныхоо амжилт бүтээл, алдар гавьяагаа хамтдаа тэмдэглэж, айлчлан ирж буй 2027 оноо итгэл найдвар, аз жаргал, баяр хөөрөөр дүүрэн угтах
+<strong>“ШИНЭ ЖИЛИЙН БАЯРЫН ЦЭНГҮҮН”‑д</strong>
+хүрэлцэн ирж, нэгэн үдшийг мартагдашгүй сайхан дурсамжаар чимэхийг хүндэтгэн урьж байна.</p>
+</section>
+<section class="details">
+<div class="school" id="label">Цэнгүүн эхлэхэд</div>
+<div id="clock"></div>
+<div class="ornament">✦</div>
+
+<p><b>Хэзээ:</b><br>2026 оны 12 дугаар сарын 26-ны өдөр, 17:00 цагт</p>
+<p><b>Хаана:</b><br>Mr. Punti Hotel &amp; Lounge</p>
+<p id="ticket" hidden></p>
+<div class="links">
+<a class="gold" href="https://www.google.com/maps/search/?api=1&amp;query=Mr.+Punti+Hotel+Lounge+Darkhan+Mongolia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Газрын зураг</a>
+<a href="event.ics" download="event.ics">Хуанлид нэмэх</a>
+</div>
+<div class="ornament">✦</div>
+<p class="host"><b>Зохион байгуулагч:</b><br>Коосэн хөтөлбөрийн хамт олон</p>
+<p class="wish">Ирэх он амжилтын шинэ эхлэл,<br>Инээмсэглэл бүр аз жаргалын бэлгэдэл байх болтугай!</p>
+</section>
+</main>
+<script src="script.js"></script>
+</body></html>
