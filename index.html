@@ -77,7 +77,11 @@ svg.sleigh{display:block;width:100%;height:auto;stroke:none;filter:drop-shadow(0
 @keyframes glow{to{opacity:.25;transform:scale(.72)}}
 @keyframes gallop{to{transform:rotate(19deg)}}
 @media(max-aspect-ratio:1/1){header{padding-bottom:118px}.flight{bottom:2.2%}}
-@media(prefers-reduced-motion:reduce){.flight,.flight *{animation:none}.flight{left:50%;transform:translateX(-50%)}}</style>
+@media(prefers-reduced-motion:reduce){.flight,.flight *{animation:none}.flight{left:50%;transform:translateX(-50%)}}
+#guest{font:italic clamp(24px,3vw,42px)/1.2 Gala,serif;color:var(--gold);margin:22px auto 0;max-width:min(92%,740px);overflow-wrap:anywhere}
+#salute{max-width:92%;overflow-wrap:anywhere}
+.together{font-style:italic;border-top:1px solid #c4a46788;padding-top:24px}
+</style>
 </head>
 <body>
 <audio id="song" autoplay loop preload="auto">
@@ -91,6 +95,7 @@ svg.sleigh{display:block;width:100%;height:auto;stroke:none;filter:drop-shadow(0
 <div class="school">ХААИС-ийн Дархан-Уул аймаг дахь<br> салбар сургууль</div>
 <div class="ornament">✦</div>
 <h1>Шинэ жилийн<br><em>баярын урилга</em></h1>
+<div id="guest" hidden></div>
 <div class="date">2026.12.26 <span>✦</span> 17:00</div>
 <div class="venue">Mr. Punti Hotel &amp; Lounge</div>
 <button class="gold" id="open"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Урилга нээх</button>
@@ -138,16 +143,14 @@ svg.sleigh{display:block;width:100%;height:auto;stroke:none;filter:drop-shadow(0
 Мөрөөдөл дүүрэн шинэ он айсуй.<br>
 Эрдмийн гэрэл түгээсэн эрхэм багш нарын<br>
 Эгэлгүй үйлсээр нэгэн он түүх болон үлдлээ.</p>
-<p>Амжилт бүтээлээр жигүүрлэсэн хуучин оноо үдэж,<br>
-Аз жаргал, хүсэл тэмүүллээр шинэ оноо угтан,<br>
-Инээд хөөр, дурсамж бүхнээ хамтдаа хөглөж,<br>
-Ирэх жилийн ерөөлийг сэтгэл дүүрэн өргөе.</p>
+
 </div>
 <div class="ornament">✦</div>
-<h2>Эрхэм хүндэт багш,<br>ажилтан Та бүхнийг</h2>
+<h2 id="salute">Эрхэм хүндэт багш,<br>ажилтан Та бүхнийг</h2>
 <p>Улиран одож буй 2026 оныхоо амжилт бүтээл, алдар гавьяагаа хамтдаа тэмдэглэж, айлчлан ирж буй 2027 оноо итгэл найдвар, аз жаргал, баяр хөөрөөр дүүрэн угтах
 <strong>“ШИНЭ ЖИЛИЙН БАЯРЫН ЦЭНГҮҮН”‑д</strong>
 хүрэлцэн ирж, нэгэн үдшийг мартагдашгүй сайхан дурсамжаар чимэхийг хүндэтгэн урьж байна.</p>
+<p class="together">Нэг жилийн турш сургуулийнхаа төлөө хамтдаа зүтгэсэн удирдлага, багш, ажилчид бүгдээрээ он солигдох сайхан үдшийг инээд хөөртэй угтъя.</p>
 </section>
 <section class="details">
 <div class="school" id="label">Цэнгүүн эхлэхэд</div>
@@ -190,6 +193,22 @@ get('open').onclick = () => {
   get('letter').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 };
 play();
+const general = get('salute').cloneNode(true);
+function personalize(){
+  const name = (new URLSearchParams(location.hash.slice(1)).get('name') || '').trim();
+  const guest = get('guest');
+  const salute = get('salute');
+  guest.hidden = !name || name.length>90;
+  if(guest.hidden){
+    guest.textContent = '';
+    salute.replaceWith(general.cloneNode(true));
+    return;
+  }
+  guest.textContent = name + ' Танд зориулав';
+  salute.replaceChildren('Эрхэм хүндэт', document.createElement('br'),name + ' Таныг');
+}
+personalize();
+window.addEventListener('hashchange',personalize);
 const ticket = new URLSearchParams(location.search).get('ticket');
 if (/^[0-9]{1,8}$/.test(ticket)) {
   get('ticket').hidden = false;
