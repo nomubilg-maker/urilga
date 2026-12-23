@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Нэртэй урилга үүсгэх • ХААИС</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#105241,#021e17);min-height:100vh;margin:0;color:#fff9e7;font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;padding:42px 20px;margin:auto}
+header{text-align:center}small{letter-spacing:2px;color:#edcf95}
+h1{font:italic 38px Georgia,serif;margin:20px 0;color:#ffe2a7}
+textarea,input{width:100%;border:1px solid #b9985d;border-radius:12px;padding:16px;margin:10px 0;background:#fffaf0;color:#123e32;font:inherit}
+button,a{display:inline-block;padding:11px 16px;border-radius:24px;border:1px solid #ccac77;background:#ffdfa1;color:#17382e;font:600 14px system-ui;cursor:pointer;text-decoration:none}a,.alt{background:transparent;color:#ffe2a7}
+article{padding:18px 0;border-top:1px solid #ffffff40;display:flex;align-items:center;gap:10px;flex-wrap:wrap}b{flex:1;min-width:140px;overflow-wrap:anywhere}
+p{font-size:14px;color:#e0ebde}#status{color:#ffdb94}
+</style>
+<main>
+<header><small>ХААИС • 2026.12.26</small><h1>Нэртэй урилга үүсгэх</h1></header>
+<label for="names">Зочдын нэрийг мөр бүрд нэгээр бичих эсвэл Excel-ийн нэг баганаас хуулж оруулна уу.</label>
+<textarea id="names" rows="5" placeholder="Д. Энхтуяа&#10;Б. Бат-Эрдэнэ" autocomplete="off" spellcheck="false"></textarea>
+<button id="make">Холбоос үүсгэх</button> <button class="alt" id="reset">Цэвэрлэх</button>
+<p>Нэрсийн жагсаалт таны хөтөч дотор боловсруулагдана. Холбоосыг авсан хүн түүнд орсон нэрийг харж чадна. Нэр тус бүрийн холбоосыг хуулж, тухайн хүнд нь илгээгээрэй.</p>
+<p id="status" role="status"></p><div id="results"></div>
+</main>
+<script>
+const field=document.querySelector('#names'), results=document.querySelector('#results'), info=document.querySelector('#status');
+function clearList(){results.replaceChildren();info.textContent=''}
+field.oninput=clearList;
+document.querySelector('#reset').onclick=()=>{field.value='';clearList();field.focus()};
+document.querySelector('#make').onclick=()=>{
+  clearList();
+  const names=field.value.split(/\r?\n/).map(n=>n.trim().replace(/\s+/g,' ')).filter(Boolean);
+  if(!names.length){info.textContent='Эхлээд нэр оруулна уу.';return}
+  if(names.some(n=>n.length>90)){info.textContent='Нэг мөрд 90 хүртэл тэмдэгт оруулна уу.';return}
+  info.textContent=names.length+' урилга бэлэн боллоо.';
+  names.forEach((name,i)=>{
+    const url='https://nomubilg-maker.github.io/urilga/index.html?v=2#name='+encodeURIComponent(name);
+    const row=document.createElement('article'), label=document.createElement('b'), link=document.createElement('a'), copy=document.createElement('button');
+    label.textContent=(i+1)+'. '+name;
+    link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Үзэх';
+    copy.textContent='Холбоос хуулах';
+    copy.onclick=async()=>{
+      try{await navigator.clipboard.writeText(url);copy.textContent='Хуулсан ✓';info.textContent=name+' — холбоосыг хууллаа.'}
+      catch{const box=row.querySelector('input')||document.createElement('input');box.readOnly=true;box.value=url;row.append(box);box.select();info.textContent='Сонгосон холбоосыг хуулна уу.'}
+    };
+    row.append(label,link,copy);results.append(row);
+  });
+};
+</script></html>
