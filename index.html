@@ -204,7 +204,7 @@ function personalize(){
     salute.replaceWith(general.cloneNode(true));
     return;
   }
-  guest.textContent = name + ' Танд зориулав';
+  guest.textContent = name;
   salute.replaceChildren('Эрхэм хүндэт', document.createElement('br'),name + ' Таныг');
 }
 personalize();
